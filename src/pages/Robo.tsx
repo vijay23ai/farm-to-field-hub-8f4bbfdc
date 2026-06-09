@@ -307,8 +307,8 @@ const Robo = () => {
     setCollected({});
     setPendingImage("");
     setPendingPreview("");
-    if (f === "crop") sayRobo(p.cropStart);
-    if (f === "disease") sayRobo(p.diseaseStart);
+    if (f === "crop") sayRobo(p.askLocation);
+    if (f === "disease") sayRobo(p.askLocation);
     if (f === "market") sayRobo(p.marketStart);
   };
 
@@ -345,16 +345,17 @@ const Robo = () => {
 
     if (flow === "crop") {
       const next = { ...collected };
-      if (step === 0) { next.soilType = trimmed; setCollected(next); setStep(1); sayRobo(p.cropWater); return; }
-      if (step === 1) { next.water = trimmed; setCollected(next); setStep(2); sayRobo(p.cropSize); return; }
-      if (step === 2) {
+      if (step === 0) { next.userLocation = trimmed; setCollected(next); setStep(1); sayRobo(p.cropStart); return; }
+      if (step === 1) { next.soilType = trimmed; setCollected(next); setStep(2); sayRobo(p.cropWater); return; }
+      if (step === 2) { next.water = trimmed; setCollected(next); setStep(3); sayRobo(p.cropSize); return; }
+      if (step === 3) {
         next.farmSize = trimmed;
         setCollected(next);
         sayRobo(p.cropDone);
         streamResponse(CROP_URL, {
           soilType: next.soilType,
           climate: weather.forecast || "Tropical",
-          location: location.city ? `${location.city}, ${location.state}` : "India",
+          location: next.userLocation || (location.city ? `${location.city}, ${location.state}` : "India"),
           waterAvailability: next.water,
           farmSize: next.farmSize,
           language,
@@ -372,18 +373,19 @@ const Robo = () => {
 
     if (flow === "disease") {
       const next = { ...collected };
-      if (step === 0) {
+      if (step === 0) { next.userLocation = trimmed; setCollected(next); setStep(1); sayRobo(p.diseaseStart); return; }
+      if (step === 1) {
         // expect image OR symptoms text
         next.symptoms = trimmed;
         next.imageBase64 = pendingImage;
         setCollected(next);
-        setStep(1);
+        setStep(2);
         sayRobo(p.diseaseCrop);
         setPendingImage("");
         setPendingPreview("");
         return;
       }
-      if (step === 1) {
+      if (step === 2) {
         next.cropType = trimmed;
         setCollected(next);
         sayRobo(p.diseaseDone);
@@ -392,6 +394,7 @@ const Robo = () => {
           cropType: next.cropType,
           symptoms: next.symptoms || "",
           language,
+          location: next.userLocation || "",
         });
         return;
       }
