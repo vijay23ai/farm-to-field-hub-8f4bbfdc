@@ -143,43 +143,56 @@ export const useVoice = (options: UseVoiceOptions = {}) => {
     // Cancel any ongoing speech
     synthRef.current.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = languageCodeMap[language] || "en-IN";
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-
-    // Try to find a voice for the language
-    const voices = synthRef.current.getVoices();
     const langCode = languageCodeMap[language] || "en-IN";
-    const voice = voices.find(v => v.lang.startsWith(langCode.split("-")[0]));
-    if (voice) {
-      utterance.voice = voice;
+    const voices = synthRef.current.getVoices();
+    const matchedVoice = voices.find((v) => v.lang.startsWith(langCode.split("-")[0]));
+
+    // Chrome silently stops long utterances (~200 chars / 15s). Split the
+    // response into sentence-sized chunks and queue them so the FULL reply
+    // is spoken end-to-end.
+    const chunks: string[] = [];
+    const sentences = text.match(/[^.!?।]+[.!?।]?/g) || [text];
+    let buf = "";
+    for (const s of sentences) {
+      if ((buf + s).length > 180) {
+        if (buf) chunks.push(buf.trim());
+        buf = s;
+      } else {
+        buf += s;
+      }
     }
+    if (buf.trim()) chunks.push(buf.trim());
+    if (chunks.length === 0) return;
 
-    utterance.onstart = () => {
-      setState(prev => ({ ...prev, isSpeaking: true }));
-      mouthTargetRef.current = 0.9;
-      startMouthLoop();
-    };
+    setState((prev) => ({ ...prev, isSpeaking: true }));
+    startMouthLoop();
 
-    utterance.onend = () => {
-      setState(prev => ({ ...prev, isSpeaking: false }));
-      stopMouthLoop();
-    };
+    chunks.forEach((chunk, idx) => {
+      const utterance = new SpeechSynthesisUtterance(chunk);
+      utterance.lang = langCode;
+      utterance.rate = 0.95;
+      utterance.pitch = 1;
+      if (matchedVoice) utterance.voice = matchedVoice;
 
-    utterance.onerror = () => {
-      setState(prev => ({ ...prev, isSpeaking: false }));
-      stopMouthLoop();
-    };
+      utterance.onboundary = (ev: SpeechSynthesisEvent) => {
+        const word = chunk.slice(ev.charIndex, ev.charIndex + (ev.charLength || 4));
+        const vowels = (word.match(/[aeiouAEIOU]/g) || []).length;
+        mouthTargetRef.current = Math.min(1, 0.55 + vowels * 0.18 + Math.random() * 0.15);
+      };
 
-    utterance.onboundary = (ev: SpeechSynthesisEvent) => {
-      // Pulse the mouth each word/syllable; vowel-heavy words open wider
-      const word = text.slice(ev.charIndex, ev.charIndex + (ev.charLength || 4));
-      const vowels = (word.match(/[aeiouAEIOU]/g) || []).length;
-      mouthTargetRef.current = Math.min(1, 0.55 + vowels * 0.18 + Math.random() * 0.15);
-    };
+      if (idx === chunks.length - 1) {
+        utterance.onend = () => {
+          setState((prev) => ({ ...prev, isSpeaking: false }));
+          stopMouthLoop();
+        };
+        utterance.onerror = () => {
+          setState((prev) => ({ ...prev, isSpeaking: false }));
+          stopMouthLoop();
+        };
+      }
 
-    synthRef.current.speak(utterance);
+      synthRef.current!.speak(utterance);
+    });
   }, [language, startMouthLoop, stopMouthLoop]);
 
   const stopSpeaking = useCallback(() => {
