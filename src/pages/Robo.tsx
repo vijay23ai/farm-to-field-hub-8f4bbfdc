@@ -285,7 +285,7 @@ const Robo = () => {
           }
         }
       }
-      if (autoSpeak && full) voice.speak(stripMd(full).slice(0, 600));
+      if (autoSpeak && full) voice.speak(stripMd(full));
       // After result, ask anything else
       setTimeout(() => {
         setFlow("idle");
