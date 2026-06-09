@@ -44,6 +44,7 @@ const PROMPTS: Record<string, Record<string, string>> = {
     market: "Market Prices",
     listening: "Listening... speak now",
     typeHere: "Type or speak your answer...",
+    askLocation: "First, tell me your village, district or city so I can give the most relevant advice.",
   },
   hi: {
     greet: "नमस्ते! मैं AgriRobo हूं, आपका कृषि सहायक। मैं फसल चयन, रोग पहचान, या बाज़ार भाव में मदद कर सकता हूं। नीचे बटन दबाएं या मुझे बताएं आपको क्या चाहिए।",
