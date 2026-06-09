@@ -44,6 +44,7 @@ const PROMPTS: Record<string, Record<string, string>> = {
     market: "Market Prices",
     listening: "Listening... speak now",
     typeHere: "Type or speak your answer...",
+    askLocation: "First, tell me your village, district or city so I can give the most relevant advice.",
   },
   hi: {
     greet: "नमस्ते! मैं AgriRobo हूं, आपका कृषि सहायक। मैं फसल चयन, रोग पहचान, या बाज़ार भाव में मदद कर सकता हूं। नीचे बटन दबाएं या मुझे बताएं आपको क्या चाहिए।",
@@ -63,6 +64,7 @@ const PROMPTS: Record<string, Record<string, string>> = {
     market: "बाज़ार भाव",
     listening: "सुन रहा हूं... अब बोलें",
     typeHere: "अपना जवाब लिखें या बोलें...",
+    askLocation: "पहले अपना गाँव, ज़िला या शहर बताएं ताकि मैं सही सलाह दे सकूं।",
   },
   te: {
     greet: "నమస్తే! నేను AgriRobo, మీ వ్యవసాయ సహాయకుడిని. పంట ఎంపిక, వ్యాధి గుర్తింపు, లేదా మార్కెట్ ధరలలో సహాయం చేస్తాను. క్రింద బటన్ నొక్కండి లేదా మీకు ఏమి కావాలో చెప్పండి.",
@@ -82,6 +84,7 @@ const PROMPTS: Record<string, Record<string, string>> = {
     market: "మార్కెట్ ధర",
     listening: "వింటున్నాను... ఇప్పుడు మాట్లాడండి",
     typeHere: "మీ జవాబు టైప్ చేయండి లేదా మాట్లాడండి...",
+    askLocation: "ముందుగా మీ గ్రామం, జిల్లా లేదా నగరం చెప్పండి, తద్వారా సరైన సలహా ఇవ్వగలను.",
   },
   ta: {
     greet: "வணக்கம்! நான் AgriRobo, உங்கள் விவசாய உதவியாளர். பயிர் தேர்வு, நோய் கண்டறிதல், அல்லது சந்தை விலைகளில் உதவுவேன். கீழே ஒரு பட்டனை அழுத்துங்கள் அல்லது என்ன வேண்டும் என்று சொல்லுங்கள்.",
@@ -101,6 +104,7 @@ const PROMPTS: Record<string, Record<string, string>> = {
     market: "சந்தை விலை",
     listening: "கேட்கிறேன்... இப்போது பேசுங்கள்",
     typeHere: "உங்கள் பதிலை தட்டச்சு செய்யவும் அல்லது பேசவும்...",
+    askLocation: "முதலில் உங்கள் கிராமம், மாவட்டம் அல்லது நகரத்தைச் சொல்லுங்கள்.",
   },
   kn: {
     greet: "ನಮಸ್ಕಾರ! ನಾನು AgriRobo, ನಿಮ್ಮ ಕೃಷಿ ಸಹಾಯಕ. ಬೆಳೆ ಆಯ್ಕೆ, ರೋಗ ಪತ್ತೆ, ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳಲ್ಲಿ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ ನಿಮಗೆ ಏನು ಬೇಕು ಎಂದು ಹೇಳಿ.",
@@ -120,6 +124,7 @@ const PROMPTS: Record<string, Record<string, string>> = {
     market: "ಮಾರುಕಟ್ಟೆ ಬೆಲೆ",
     listening: "ಕೇಳುತ್ತಿದ್ದೇನೆ... ಈಗ ಮಾತನಾಡಿ",
     typeHere: "ಉತ್ತರ ಟೈಪ್ ಮಾಡಿ ಅಥವಾ ಮಾತನಾಡಿ...",
+    askLocation: "ಮೊದಲು ನಿಮ್ಮ ಗ್ರಾಮ, ಜಿಲ್ಲೆ ಅಥವಾ ನಗರ ಹೇಳಿ.",
   },
   mr: {
     greet: "नमस्कार! मी AgriRobo, तुमचा शेती सहाय्यक. पीक निवड, रोग ओळख, किंवा बाजार भावात मदत करू शकतो. खालील बटण दाबा किंवा तुम्हाला काय हवे ते सांगा.",
@@ -139,6 +144,7 @@ const PROMPTS: Record<string, Record<string, string>> = {
     market: "बाजार भाव",
     listening: "ऐकत आहे... आता बोला",
     typeHere: "तुमचे उत्तर टाइप करा किंवा बोला...",
+    askLocation: "प्रथम तुमचे गाव, जिल्हा किंवा शहर सांगा.",
   },
 };
 
@@ -279,7 +285,7 @@ const Robo = () => {
           }
         }
       }
-      if (autoSpeak && full) voice.speak(stripMd(full).slice(0, 600));
+      if (autoSpeak && full) voice.speak(stripMd(full));
       // After result, ask anything else
       setTimeout(() => {
         setFlow("idle");
@@ -301,8 +307,8 @@ const Robo = () => {
     setCollected({});
     setPendingImage("");
     setPendingPreview("");
-    if (f === "crop") sayRobo(p.cropStart);
-    if (f === "disease") sayRobo(p.diseaseStart);
+    if (f === "crop") sayRobo(p.askLocation);
+    if (f === "disease") sayRobo(p.askLocation);
     if (f === "market") sayRobo(p.marketStart);
   };
 
@@ -339,16 +345,17 @@ const Robo = () => {
 
     if (flow === "crop") {
       const next = { ...collected };
-      if (step === 0) { next.soilType = trimmed; setCollected(next); setStep(1); sayRobo(p.cropWater); return; }
-      if (step === 1) { next.water = trimmed; setCollected(next); setStep(2); sayRobo(p.cropSize); return; }
-      if (step === 2) {
+      if (step === 0) { next.userLocation = trimmed; setCollected(next); setStep(1); sayRobo(p.cropStart); return; }
+      if (step === 1) { next.soilType = trimmed; setCollected(next); setStep(2); sayRobo(p.cropWater); return; }
+      if (step === 2) { next.water = trimmed; setCollected(next); setStep(3); sayRobo(p.cropSize); return; }
+      if (step === 3) {
         next.farmSize = trimmed;
         setCollected(next);
         sayRobo(p.cropDone);
         streamResponse(CROP_URL, {
           soilType: next.soilType,
           climate: weather.forecast || "Tropical",
-          location: location.city ? `${location.city}, ${location.state}` : "India",
+          location: next.userLocation || (location.city ? `${location.city}, ${location.state}` : "India"),
           waterAvailability: next.water,
           farmSize: next.farmSize,
           language,
@@ -366,18 +373,19 @@ const Robo = () => {
 
     if (flow === "disease") {
       const next = { ...collected };
-      if (step === 0) {
+      if (step === 0) { next.userLocation = trimmed; setCollected(next); setStep(1); sayRobo(p.diseaseStart); return; }
+      if (step === 1) {
         // expect image OR symptoms text
         next.symptoms = trimmed;
         next.imageBase64 = pendingImage;
         setCollected(next);
-        setStep(1);
+        setStep(2);
         sayRobo(p.diseaseCrop);
         setPendingImage("");
         setPendingPreview("");
         return;
       }
-      if (step === 1) {
+      if (step === 2) {
         next.cropType = trimmed;
         setCollected(next);
         sayRobo(p.diseaseDone);
@@ -386,6 +394,7 @@ const Robo = () => {
           cropType: next.cropType,
           symptoms: next.symptoms || "",
           language,
+          location: next.userLocation || "",
         });
         return;
       }
@@ -553,7 +562,7 @@ const Robo = () => {
                 {/* Input bar */}
                 <div className="p-3 border-t border-border flex items-center gap-2">
                   <input ref={fileRef} type="file" accept="image/*" onChange={onFile} className="hidden" />
-                  {flow === "disease" && step === 0 && (
+                  {flow === "disease" && step === 1 && (
                     <Button
                       type="button"
                       size="icon"
