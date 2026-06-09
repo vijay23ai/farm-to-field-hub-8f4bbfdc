@@ -562,7 +562,7 @@ const Robo = () => {
                 {/* Input bar */}
                 <div className="p-3 border-t border-border flex items-center gap-2">
                   <input ref={fileRef} type="file" accept="image/*" onChange={onFile} className="hidden" />
-                  {flow === "disease" && step === 0 && (
+                  {flow === "disease" && step === 1 && (
                     <Button
                       type="button"
                       size="icon"
