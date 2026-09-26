@@ -1,80 +1,32 @@
-# AgriPath Robo — 3D Voice Assistant
+# Plan: Farmer Robo Redesign + Community Page + Deploy Readiness
 
-A new page at `/robo` where farmers see a friendly 3D robot avatar. The robo greets them in their selected language, asks what they need help with, gathers details through guided questions (voice or text), and explains answers aloud — covering **Crop Advice**, **Disease Detection**, and **Market Insights** in one conversation.
+## 1. Robo redesign — traditional farmer look
+Update `src/components/robo/RoboAvatar.tsx` (3D avatar) to look like a traditional Indian farmer:
+- **Cap**: simple white Gandhi-style cap on the head
+- **Shirt**: plain white kurta/shirt torso
+- **Pancha (dhoti)**: white/cream lower garment
+- Keep existing features: moustache, tilak, blinking eyes, and the live lip-sync jaw animation that moves while the AI response is read aloud
+- No changes to Robo conversation logic, voice, or language support
 
-## User experience
+## 2. Farmer Community page — make it functional
+Rebuild `src/pages/Community.tsx` from a static placeholder into a working community hub, keeping the current "Emerald Prestige" design style:
+- **Community Forum**: farmers can post questions and reply to each other (new `community_posts` and `community_replies` tables in the backend, login required to post, anyone logged in can read)
+- Posts support the 6 app languages and show author name, date, and reply count
+- **Government Schemes section**: curated list of real schemes (PM-KISAN, PMFBY crop insurance, Kisan Credit Card, Soil Health Card) with short descriptions and official links
+- **Farming Guides section**: seasonal best-practice guides (static curated content)
+- **Expert Helpline**: real contacts — Kisan Call Center 1800-180-1551, plus per-state agri helplines
+- **Latest Updates**: refreshed with current, realistic advisories
+- Remove the fake "50K+ farmers" stats and placeholder WhatsApp number
+- Footer credit "Developed by K. Vijay, Contact: 9154521135" stays unchanged
 
-```text
-┌──────────────────────────────────────────────┐
-│  Header (existing) + LanguageSelector         │
-├──────────────────────────────────────────────┤
-│                                              │
-│        ╭──────────────╮                      │
-│        │   3D ROBO    │   "Namaste! What    │
-│        │  (animated)  │    can I help you   │
-│        │  eyes blink, │    with today?"     │
-│        │  head bobs,  │                     │
-│        │  glows when  │   [Crop] [Disease] │
-│        │  speaking)   │   [Market]         │
-│        ╰──────────────╯                      │
-│                                              │
-│  ── Conversation transcript (scrollable) ──  │
-│  Robo: ...                                   │
-│  You:  ...                                   │
-│                                              │
-│  [🎤 Mic]  [Type your answer.........] [➤]  │
-└──────────────────────────────────────────────┘
-   Footer: Developed by K. Vijay — 9154521135
-```
-
-- Robo idle: gentle bob + blinking. Speaking: glow ring + mouth/antenna pulse synced to TTS.
-- Listening: mic ring pulses red while STT is active.
-- Three quick-action chips (Crop, Disease, Market) jump-start a flow; free voice/text also works.
-- Disease flow shows an inline image upload card inside the chat when needed.
-
-## Conversation flows (driven by Robo)
-
-1. **Greeting** — Robo introduces itself in the selected language and offers the 3 options.
-2. **Crop Advice** — Asks: location (auto-fills via geolocation), soil type, water source, farm size → calls `crop-advisor` edge function → speaks the recommendation.
-3. **Disease Detection** — Asks farmer to upload/capture a leaf photo + optional description → calls `disease-detection` edge function → speaks diagnosis & treatment.
-4. **Market Insights** — Asks crop name + location → calls `market-insights` edge function → speaks price trends & advice.
-5. After each result Robo asks "Anything else?" and loops.
+## 3. Error check + deploy readiness
+- Build and runtime logs are currently clean (verified)
+- Re-check build after edits; fix anything that appears
+- Confirm `index.html` title/meta description are app-specific
+- After approval and implementation, the app will be ready to publish via the Publish button
 
 ## Technical details
-
-**New files**
-- `src/pages/Robo.tsx` — page layout, conversation state, intent routing.
-- `src/components/robo/RoboAvatar.tsx` — React Three Fiber `<Canvas>` with a stylized robot (head, body, eyes, antenna) built from primitives (`boxGeometry`, `sphereGeometry`, `cylinderGeometry`) — no external GLTF needed. Props: `speaking`, `listening`. Uses `useFrame` for idle bob, blink timer, and emissive glow when `speaking`.
-- `src/components/robo/RoboChat.tsx` — transcript list + input bar (mic button + text input + send), reuses `useVoice` hook for STT/TTS and `useLanguage` for locale.
-- `src/components/robo/RoboFlow.ts` — small state machine for the 3 flows (steps + slot filling).
-- `src/hooks/useRoboConversation.ts` — orchestrates: pushes Robo questions, waits for input, calls the right edge function (streaming), aggregates the response, triggers TTS.
-
-**Reused**
-- `useVoice` (existing) for Web Speech STT + TTS in EN/TE/HI/TA/KN/MR.
-- `useGeolocation` + `useWeather` to auto-fill location/weather context.
-- Existing edge functions `crop-advisor`, `disease-detection`, `market-insights` (already auth-protected) — pass session token like the current pages do. Unauthenticated visitors are redirected to `/auth`.
-- Existing `LanguageContext`, `Header`, `Footer`.
-
-**Routing & nav**
-- Add `<Route path="/robo" element={<Robo />} />` in `src/App.tsx`.
-- Add a "Robo Assistant" link in `Header.tsx`.
-
-**Dependencies**
-- `three@^0.160.0`
-- `@react-three/fiber@^8.18.0`
-- `@react-three/drei@^9.122.0` (for `OrbitControls` disabled, `Float`, `Environment`)
-- React 18 compatible per project constraints.
-
-**Design tokens**
-- All colors via existing semantic tokens (earthy greens, gold accents). Robo body uses `--primary` / `--accent` mapped to Three.js material colors via `getComputedStyle`.
-
-**Constraints respected**
-- Session-only history (in component state, no DB).
-- Strict single-language responses (system prompts already enforce this in edge functions).
-- Footer credit on the page.
-- No new business logic in edge functions — only frontend orchestration.
-
-## Out of scope
-- Saving conversations.
-- Lip-synced facial rig or imported GLB models.
-- WhatsApp integration changes.
+- New tables: `community_posts` (id, user_id, title, body, language, created_at) and `community_replies` (id, post_id, user_id, body, created_at) — both with RLS enabled, GRANTs for authenticated/service_role, and policies: read for all authenticated users, insert/update/delete only for own rows
+- Author display names from the existing profiles data
+- Robo avatar stays React Three Fiber; only geometry/materials change
+- No changes to Header, Footer, Home, or other pages beyond what's listed
