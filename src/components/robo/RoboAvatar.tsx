@@ -11,9 +11,9 @@ interface RoboProps {
 }
 
 /**
- * AgriRobo — a traditional Indian farmer ("Kisan Robo"). No cap or turban —
- * styled hair, tilak on the forehead, thick handlebar moustache, white
- * kurta + green Nehru vest. The jaw + lips animate live from `mouthOpen`
+ * AgriRobo — a traditional Indian farmer ("Kisan Robo"). White Gandhi cap,
+ * tilak on the forehead, thick handlebar moustache, plain white shirt and
+ * a white pancha (dhoti). The jaw + lips animate live from `mouthOpen`
  * so the character visibly reads every AI response aloud.
  */
 function FarmerRobotMesh({ speaking, listening, mouthOpen = 0 }: RoboProps) {
@@ -38,7 +38,11 @@ function FarmerRobotMesh({ speaking, listening, mouthOpen = 0 }: RoboProps) {
       skinShade: "#8a4f2c",
       kurta: "#f7f1e3",
       kurtaShade: "#cdbf9d",
-      vest: "#1f7a4d",
+      shirt: "#fbf7ee",
+      shirtShade: "#e3dac4",
+      pancha: "#f3ecd9",
+      panchaBorder: "#c9a84c",
+      cap: "#fbf7ee",
       gold: "#c9a84c",
       tilak: "#b8421a",
       leaf: "#34c77a",
@@ -128,10 +132,25 @@ function FarmerRobotMesh({ speaking, listening, mouthOpen = 0 }: RoboProps) {
           <capsuleGeometry args={[0.62, 0.6, 8, 16]} />
           <meshStandardMaterial color={colors.kurta} roughness={0.85} metalness={0.02} />
         </mesh>
-        {/* Green Nehru vest */}
+        {/* Plain white shirt over kurta */}
         <mesh position={[0, -0.45, 0.02]}>
           <capsuleGeometry args={[0.64, 0.5, 8, 16]} />
-          <meshStandardMaterial color={colors.vest} roughness={0.6} metalness={0.15} />
+          <meshStandardMaterial color={colors.shirt} roughness={0.8} metalness={0.03} />
+        </mesh>
+        {/* Pancha (dhoti) — lower garment */}
+        <mesh position={[0, -1.15, 0]}>
+          <cylinderGeometry args={[0.6, 0.72, 0.75, 24]} />
+          <meshStandardMaterial color={colors.pancha} roughness={0.9} metalness={0.02} />
+        </mesh>
+        {/* Pancha gold border */}
+        <mesh position={[0, -1.5, 0]}>
+          <torusGeometry args={[0.71, 0.035, 12, 32]} />
+          <meshStandardMaterial color={colors.panchaBorder} metalness={0.7} roughness={0.3} emissive={colors.panchaBorder} emissiveIntensity={0.25} />
+        </mesh>
+        {/* Pancha front pleat */}
+        <mesh position={[0, -1.15, 0.6]}>
+          <boxGeometry args={[0.1, 0.7, 0.06]} />
+          <meshStandardMaterial color={colors.shirtShade} roughness={0.9} />
         </mesh>
         {/* Placket */}
         <mesh position={[0, -0.45, 0.65]}>
@@ -148,7 +167,7 @@ function FarmerRobotMesh({ speaking, listening, mouthOpen = 0 }: RoboProps) {
         {/* Collar */}
         <mesh position={[0, -0.05, 0]}>
           <torusGeometry args={[0.42, 0.045, 12, 32]} />
-          <meshStandardMaterial color={colors.vest} roughness={0.55} metalness={0.2} />
+          <meshStandardMaterial color={colors.shirtShade} roughness={0.8} metalness={0.05} />
         </mesh>
 
         {/* Sleeves */}
@@ -169,15 +188,15 @@ function FarmerRobotMesh({ speaking, listening, mouthOpen = 0 }: RoboProps) {
             <meshStandardMaterial color={colors.skin} roughness={0.7} metalness={0.04} />
           </mesh>
 
-          {/* HAIR — back cap covering top/back of head, no cap/hat */}
-          <mesh position={[0, 0.12, -0.05]}>
-            <sphereGeometry args={[0.55, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2.1]} />
-            <meshStandardMaterial color={colors.hair} roughness={0.95} metalness={0.05} />
+          {/* White Gandhi cap — band around the head */}
+          <mesh position={[0, 0.34, 0]}>
+            <cylinderGeometry args={[0.54, 0.55, 0.16, 32]} />
+            <meshStandardMaterial color={colors.cap} roughness={0.85} metalness={0.02} />
           </mesh>
-          {/* Hair fringe across forehead */}
-          <mesh position={[0, 0.36, 0.32]} rotation={[0.35, 0, 0]}>
-            <boxGeometry args={[0.7, 0.12, 0.2]} />
-            <meshStandardMaterial color={colors.hair} roughness={0.95} />
+          {/* Gandhi cap pointed top (front-to-back folded ridge) */}
+          <mesh position={[0, 0.52, 0]} rotation={[0, 0, Math.PI / 4]}>
+            <boxGeometry args={[0.16, 0.95, 0.5]} />
+            <meshStandardMaterial color={colors.cap} roughness={0.85} metalness={0.02} />
           </mesh>
           {/* Side sideburns */}
           <mesh position={[-0.46, 0.05, 0.15]}>
