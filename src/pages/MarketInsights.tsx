@@ -27,7 +27,37 @@ const popularCrops = [
   "Groundnut",
   "Mustard",
   "Pulses",
+  "Chickpea",
+  "Lentil",
+  "Green Gram",
+  "Black Gram",
+  "Pearl Millet",
+  "Sorghum",
+  "Finger Millet",
+  "Chilli",
+  "Brinjal",
+  "Okra",
+  "Cabbage",
+  "Cauliflower",
+  "Garlic",
+  "Turmeric",
+  "Banana",
+  "Mango",
+  "Jute",
+  "Tea",
+  "Coffee",
+  "Sunflower",
+  "Sesame",
 ];
+
+const cropFieldCopy = {
+  en: { other: "Other crop…", enter: "Enter crop name" },
+  te: { other: "ఇతర పంట…", enter: "పంట పేరు నమోదు చేయండి" },
+  hi: { other: "अन्य फसल…", enter: "फसल का नाम लिखें" },
+  ta: { other: "மற்ற பயிர்…", enter: "பயிரின் பெயரை உள்ளிடவும்" },
+  kn: { other: "ಇತರ ಬೆಳೆ…", enter: "ಬೆಳೆಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ" },
+  mr: { other: "इतर पीक…", enter: "पिकाचे नाव लिहा" },
+} as const;
 
 const MarketInsights = () => {
   const { toast } = useToast();
@@ -35,6 +65,8 @@ const MarketInsights = () => {
   const { t, language } = useLanguage();
   const [isLoading, setIsLoading] = useState(false);
   const [response, setResponse] = useState("");
+  const [customCrop, setCustomCrop] = useState("");
+  const cropCopy = cropFieldCopy[language as keyof typeof cropFieldCopy] || cropFieldCopy.en;
   const [formData, setFormData] = useState({
     crop: "",
     location: "",
@@ -44,10 +76,11 @@ const MarketInsights = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!formData.crop || !formData.location) {
+    const selectedCrop = formData.crop === "__other__" ? customCrop.trim() : formData.crop;
+    if (!selectedCrop || !formData.location.trim()) {
       toast({
         title: t("common.error"),
-        description: "Please select a crop and enter your location.",
+        description: "Please choose or enter a crop and add your location.",
         variant: "destructive",
       });
       return;
@@ -76,6 +109,7 @@ const MarketInsights = () => {
         },
         body: JSON.stringify({
           ...formData,
+          crop: selectedCrop,
           language,
         }),
       });
@@ -181,9 +215,23 @@ const MarketInsights = () => {
                         {popularCrops.map((crop) => (
                           <SelectItem key={crop} value={crop}>{crop}</SelectItem>
                         ))}
+                        <SelectItem value="__other__">{cropCopy.other}</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
+
+                  {formData.crop === "__other__" && (
+                    <div className="space-y-2">
+                      <Label htmlFor="custom-crop">{cropCopy.enter} *</Label>
+                      <Input
+                        id="custom-crop"
+                        value={customCrop}
+                        onChange={(e) => setCustomCrop(e.target.value)}
+                        maxLength={80}
+                        required
+                      />
+                    </div>
+                  )}
 
                   <div className="space-y-2">
                     <Label htmlFor="location">{t("common.location")} *</Label>
