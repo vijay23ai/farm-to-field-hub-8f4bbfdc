@@ -11,7 +11,7 @@ import { useWeather } from "@/hooks/useWeather";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useVoice } from "@/hooks/useVoice";
-import ReactMarkdown from "react-markdown";
+import StructuredAIResponse from "@/components/ai/StructuredAIResponse";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -350,9 +350,7 @@ const CropAdvisor = () => {
                   )}
                 </div>
                 {response ? (
-                  <div className="prose prose-sm max-w-none text-foreground">
-                    <ReactMarkdown>{response}</ReactMarkdown>
-                  </div>
+                  <StructuredAIResponse content={response} />
                 ) : (
                   <div className="text-center text-muted-foreground py-12">
                     <Leaf className="w-12 h-12 mx-auto mb-4 opacity-20" />
