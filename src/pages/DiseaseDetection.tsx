@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
-import ReactMarkdown from "react-markdown";
+import StructuredAIResponse from "@/components/ai/StructuredAIResponse";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -274,9 +274,7 @@ const DiseaseDetection = () => {
                 <div className="relative z-10">
                 <h2 className="text-xl font-semibold mb-4 gradient-text">AI Diagnosis</h2>
                 {response ? (
-                  <div className="prose prose-sm max-w-none text-foreground">
-                    <ReactMarkdown>{response}</ReactMarkdown>
-                  </div>
+                  <StructuredAIResponse content={response} />
                 ) : (
                   <div className="text-center text-muted-foreground py-12">
                     <Bug className="w-12 h-12 mx-auto mb-4 opacity-30 text-primary" />

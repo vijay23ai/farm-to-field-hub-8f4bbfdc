@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
-import ReactMarkdown from "react-markdown";
+import StructuredAIResponse from "@/components/ai/StructuredAIResponse";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -290,9 +290,7 @@ const MarketInsights = () => {
               <div className="bg-card rounded-2xl border border-border p-6 shadow-sm">
                 <h2 className="text-xl font-semibold mb-4">AI Market Analysis</h2>
                 {response ? (
-                  <div className="prose prose-sm max-w-none text-foreground">
-                    <ReactMarkdown>{response}</ReactMarkdown>
-                  </div>
+                  <StructuredAIResponse content={response} />
                 ) : (
                   <div className="text-center text-muted-foreground py-12">
                     <TrendingUp className="w-12 h-12 mx-auto mb-4 opacity-20" />
