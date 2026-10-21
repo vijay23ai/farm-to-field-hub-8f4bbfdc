@@ -9,7 +9,7 @@ import { useVoice } from "@/hooks/useVoice";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useWeather } from "@/hooks/useWeather";
 import { supabase } from "@/integrations/supabase/client";
-import StructuredAIResponse from "@/components/ai/StructuredAIResponse";
+import ReactMarkdown from "react-markdown";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RoboAvatar from "@/components/robo/RoboAvatar";
@@ -522,7 +522,7 @@ const Robo = () => {
                             </div>
                             <div className="prose prose-sm max-w-none text-foreground bg-muted/50 rounded-2xl rounded-tl-sm px-4 py-2">
                               {msg.text ? (
-                                <StructuredAIResponse content={msg.text} />
+                                <ReactMarkdown>{msg.text}</ReactMarkdown>
                               ) : (
                                 <Loader2 className="w-4 h-4 animate-spin" />
                               )}

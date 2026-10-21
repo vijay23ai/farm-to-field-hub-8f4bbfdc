@@ -1,1 +1,0 @@
-- Keep AI response parsing and display in one shared presentation module so each feature renders the same backend content consistently.
