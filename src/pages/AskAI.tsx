@@ -11,7 +11,7 @@ import { useWeather } from "@/hooks/useWeather";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useVoice } from "@/hooks/useVoice";
-import StructuredAIResponse from "@/components/ai/StructuredAIResponse";
+import ReactMarkdown from "react-markdown";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -389,8 +389,8 @@ const AskAI = () => {
                   <div className="mt-6">
                     <h3 className="font-semibold mb-3">AI Response</h3>
                     {response ? (
-                      <div className="bg-accent/30 rounded-xl p-4">
-                        <StructuredAIResponse content={response} />
+                      <div className="prose prose-sm max-w-none text-foreground bg-accent/30 rounded-xl p-4">
+                        <ReactMarkdown>{response}</ReactMarkdown>
                       </div>
                     ) : (
                       <div className="text-center text-muted-foreground py-8 bg-accent/20 rounded-xl">
