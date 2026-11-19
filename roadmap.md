@@ -5,5 +5,5 @@
 - [ ] Expand Market Insights crop selection so farmers can choose crops beyond the default list.
 - [ ] Add translated soil photo cards to Crop Advisor and preserve each selection in recommendation requests.
 - [ ] Store farmer names in private profiles created automatically at signup.
-- [ ] Diagnose confirmation email delivery; keep email confirmation enabled until delivery is verified or the owner chooses otherwise.
+- [x] Disable signup email confirmation at the owner's request and align the signup success message.
 - [ ] Verify soil selection, crop recommendation request, and signup profile behavior.

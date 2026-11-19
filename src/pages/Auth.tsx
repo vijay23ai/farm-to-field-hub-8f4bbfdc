@@ -136,7 +136,7 @@ const Auth = () => {
         };
         console.debug("Signup password diagnostics:", passwordDiagnostics);
         
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email: formData.email,
           password: formData.password,
           options: {
@@ -164,10 +164,18 @@ const Auth = () => {
           return;
         }
 
-        toast({
-          title: "Check Your Email",
-          description: "We've sent you a confirmation link. Please verify your email to continue.",
-        });
+        if (data.session) {
+          toast({
+            title: "Account Created",
+            description: "Your account is ready. Welcome to AgriPath AI!",
+          });
+          navigate("/");
+        } else {
+          toast({
+            title: "Account Created",
+            description: "Email confirmation isn't required. You can sign in now.",
+          });
+        }
       }
     } catch (error) {
       console.error("Auth error:", error);
