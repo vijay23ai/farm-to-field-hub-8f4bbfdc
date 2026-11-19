@@ -14,6 +14,12 @@ import { useVoice } from "@/hooks/useVoice";
 import ReactMarkdown from "react-markdown";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import alluvialSoilImage from "@/assets/soil/alluvial-soil.jpg";
+import blackSoilImage from "@/assets/soil/black-soil.jpg";
+import redSoilImage from "@/assets/soil/red-soil.jpg";
+import lateriteSoilImage from "@/assets/soil/laterite-soil.jpg";
+import sandySoilImage from "@/assets/soil/sandy-soil.jpg";
+import claySoilImage from "@/assets/soil/clay-soil.jpg";
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/crop-advisor`;
 
@@ -35,12 +41,12 @@ const CropAdvisor = () => {
   });
 
   const soilTypes = [
-    { value: "Alluvial Soil", label: t("cropAdvisor.soilTypes.alluvial") },
-    { value: "Black Soil (Regur)", label: t("cropAdvisor.soilTypes.black") },
-    { value: "Red Soil", label: t("cropAdvisor.soilTypes.red") },
-    { value: "Laterite Soil", label: t("cropAdvisor.soilTypes.laterite") },
-    { value: "Sandy Soil", label: t("cropAdvisor.soilTypes.sandy") },
-    { value: "Clay Soil", label: t("cropAdvisor.soilTypes.clay") },
+    { value: "Alluvial Soil", label: t("cropAdvisor.soilTypes.alluvial"), image: alluvialSoilImage },
+    { value: "Black Soil (Regur)", label: t("cropAdvisor.soilTypes.black"), image: blackSoilImage },
+    { value: "Red Soil", label: t("cropAdvisor.soilTypes.red"), image: redSoilImage },
+    { value: "Laterite Soil", label: t("cropAdvisor.soilTypes.laterite"), image: lateriteSoilImage },
+    { value: "Sandy Soil", label: t("cropAdvisor.soilTypes.sandy"), image: sandySoilImage },
+    { value: "Clay Soil", label: t("cropAdvisor.soilTypes.clay"), image: claySoilImage },
   ];
 
   const climateTypes = [
@@ -248,18 +254,33 @@ const CropAdvisor = () => {
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="soilType">{t("common.soilType")} *</Label>
-                    <Select value={formData.soilType} onValueChange={(v) => setFormData({ ...formData, soilType: v })}>
-                      <SelectTrigger>
-                        <SelectValue placeholder={t("common.selectSoilType")} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {soilTypes.map((soil) => (
-                          <SelectItem key={soil.value} value={soil.value}>{soil.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+                  <div className="space-y-3">
+                    <Label>{t("common.soilType")} *</Label>
+                    <div className="grid grid-cols-2 gap-3">
+                      {soilTypes.map((soil) => {
+                        const selected = formData.soilType === soil.value;
+
+                        return (
+                          <Button
+                            key={soil.value}
+                            type="button"
+                            variant={selected ? "default" : "outline"}
+                            aria-pressed={selected}
+                            onClick={() => setFormData({ ...formData, soilType: soil.value })}
+                            className="h-auto w-full flex-col items-stretch overflow-hidden p-0 text-left whitespace-normal"
+                          >
+                            <img
+                              src={soil.image}
+                              alt={soil.label}
+                              className="aspect-[3/2] w-full object-cover"
+                            />
+                            <span className="px-3 py-2 text-sm font-medium leading-tight">
+                              {soil.label}
+                            </span>
+                          </Button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div className="space-y-2">
