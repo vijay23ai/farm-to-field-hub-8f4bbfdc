@@ -1,4 +1,5 @@
 # Task roadmap
+- [ ] Restrict the farming AI to agricultural guidance and safely handle unrelated or manipulative questions.
 - [ ] Diagnose and repair the Community page's existing forum workflow without changing the app-wide design.
 - [ ] Add a farmer complaint-help section with the supplied government contacts and official redirect links.
 - [ ] Verify Community and complaint links in the running preview; check build diagnostics.

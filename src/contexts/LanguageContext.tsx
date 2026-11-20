@@ -208,8 +208,12 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Ask AI
     "askAi.title": "Ask AI",
-    "askAi.subtitle": "Ask any farming question and get instant LLaMA-powered answers",
-    "askAi.placeholder": "Ask any farming question... (e.g., How to increase wheat yield?)",
+    "askAi.subtitle": "Ask about crops, soil, pests, irrigation, weather, or selling your harvest.",
+    "askAi.placeholder": "Describe your crop, location, and what you need help with...",
+    "askAi.examplesTitle": "Try one of these farming questions",
+    "askAi.exampleCrop": "Which crop suits my soil this season?",
+    "askAi.examplePests": "How can I manage pests on my crop safely?",
+    "askAi.exampleWater": "How should I adjust irrigation for this week's weather?",
     "askAi.contextTitle": "Optional Context",
     "askAi.cropPlaceholder": "Current crop (optional)",
     "askAi.seasonPlaceholder": "Current season (optional)",
@@ -362,8 +366,12 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Ask AI
     "askAi.title": "AI ను అడగండి",
-    "askAi.subtitle": "ఏదైనా వ్యవసాయ ప్రశ్న అడగండి మరియు తక్షణ LLaMA-ఆధారిత సమాధానాలు పొందండి",
-    "askAi.placeholder": "ఏదైనా వ్యవసాయ ప్రశ్న అడగండి... (ఉదా., గోధుమ దిగుబడిని ఎలా పెంచాలి?)",
+    "askAi.subtitle": "పంటలు, నేల, పురుగులు, నీటిపారుదల, వాతావరణం లేదా పంట అమ్మకం గురించి అడగండి.",
+    "askAi.placeholder": "మీ పంట, ప్రాంతం, మీకు కావాల్సిన సహాయాన్ని వివరించండి...",
+    "askAi.examplesTitle": "ఈ వ్యవసాయ ప్రశ్నల్లో ఒకటి అడగండి",
+    "askAi.exampleCrop": "ఈ సీజన్‌లో నా నేలకు ఏ పంట సరిపోతుంది?",
+    "askAi.examplePests": "నా పంటలో పురుగులను సురక్షితంగా ఎలా నియంత్రించాలి?",
+    "askAi.exampleWater": "ఈ వారం వాతావరణానికి అనుగుణంగా నీటిపారుదల ఎలా మార్చాలి?",
     "askAi.contextTitle": "ఐచ్ఛిక సందర్భం",
     "askAi.cropPlaceholder": "ప్రస్తుత పంట (ఐచ్ఛికం)",
     "askAi.seasonPlaceholder": "ప్రస్తుత సీజన్ (ఐచ్ఛికం)",
@@ -516,8 +524,12 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Ask AI
     "askAi.title": "AI से पूछें",
-    "askAi.subtitle": "कोई भी खेती का सवाल पूछें और तुरंत LLaMA-संचालित जवाब पाएं",
-    "askAi.placeholder": "कोई भी खेती का सवाल पूछें... (उदा., गेहूं की पैदावार कैसे बढ़ाएं?)",
+    "askAi.subtitle": "फसल, मिट्टी, कीट, सिंचाई, मौसम या उपज बेचने के बारे में पूछें।",
+    "askAi.placeholder": "अपनी फसल, स्थान और समस्या बताएं...",
+    "askAi.examplesTitle": "खेती से जुड़ा इनमें से कोई सवाल पूछें",
+    "askAi.exampleCrop": "इस मौसम में मेरी मिट्टी के लिए कौन-सी फसल सही है?",
+    "askAi.examplePests": "मैं अपनी फसल में कीटों को सुरक्षित तरीके से कैसे रोकूँ?",
+    "askAi.exampleWater": "इस सप्ताह के मौसम के अनुसार सिंचाई कैसे बदलूँ?",
     "askAi.contextTitle": "वैकल्पिक संदर्भ",
     "askAi.cropPlaceholder": "वर्तमान फसल (वैकल्पिक)",
     "askAi.seasonPlaceholder": "वर्तमान मौसम (वैकल्पिक)",
@@ -583,6 +595,18 @@ const translations: Record<Language, Record<string, string>> = {
     "common.detectLocation": "இருப்பிடத்தைக் கண்டறியவும்",
     "common.analyzing": "பகுப்பாய்வு செய்கிறது...",
     "common.getRecommendations": "பரிந்துரைகளைப் பெறுங்கள்",
+
+    // Ask AI
+    "askAi.title": "AI-யிடம் கேளுங்கள்",
+    "askAi.subtitle": "பயிர்கள், மண், பூச்சிகள், பாசனம், வானிலை அல்லது விளைபொருள் விற்பனை பற்றி கேளுங்கள்.",
+    "askAi.placeholder": "உங்கள் பயிர், இடம் மற்றும் தேவையான உதவியை விவரிக்கவும்...",
+    "askAi.contextTitle": "விருப்பத் தகவல்கள்",
+    "askAi.cropPlaceholder": "தற்போதைய பயிர் (விருப்பம்)",
+    "askAi.seasonPlaceholder": "தற்போதைய பருவம் (விருப்பம்)",
+    "askAi.examplesTitle": "இந்த விவசாயக் கேள்விகளில் ஒன்றைக் கேளுங்கள்",
+    "askAi.exampleCrop": "இந்தப் பருவத்தில் என் மண்ணுக்கு ஏற்ற பயிர் எது?",
+    "askAi.examplePests": "என் பயிரில் பூச்சிகளைப் பாதுகாப்பாக எப்படிக் கட்டுப்படுத்துவது?",
+    "askAi.exampleWater": "இந்த வார வானிலைக்கு ஏற்ப பாசனத்தை எப்படிச் சரிசெய்வது?",
     
     // Why Choose Section
     "why.title": "AgriPath AI-ஐ ஏன் தேர்வு செய்ய வேண்டும்?",
@@ -636,6 +660,18 @@ const translations: Record<Language, Record<string, string>> = {
     "common.detectLocation": "ಸ್ಥಳ ಪತ್ತೆ ಮಾಡಿ",
     "common.analyzing": "ವಿಶ್ಲೇಷಿಸುತ್ತಿದೆ...",
     "common.getRecommendations": "ಶಿಫಾರಸುಗಳನ್ನು ಪಡೆಯಿರಿ",
+
+    // Ask AI
+    "askAi.title": "AI ಅನ್ನು ಕೇಳಿ",
+    "askAi.subtitle": "ಬೆಳೆ, ಮಣ್ಣು, ಕೀಟ, ನೀರಾವರಿ, ಹವಾಮಾನ ಅಥವಾ ಫಸಲಿನ ಮಾರಾಟದ ಬಗ್ಗೆ ಕೇಳಿ.",
+    "askAi.placeholder": "ನಿಮ್ಮ ಬೆಳೆ, ಸ್ಥಳ ಮತ್ತು ಬೇಕಾದ ಸಹಾಯವನ್ನು ವಿವರಿಸಿ...",
+    "askAi.contextTitle": "ಐಚ್ಛಿಕ ಮಾಹಿತಿ",
+    "askAi.cropPlaceholder": "ಪ್ರಸ್ತುತ ಬೆಳೆ (ಐಚ್ಛಿಕ)",
+    "askAi.seasonPlaceholder": "ಪ್ರಸ್ತುತ ಋತು (ಐಚ್ಛಿಕ)",
+    "askAi.examplesTitle": "ಈ ಕೃಷಿ ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ಒಂದನ್ನು ಕೇಳಿ",
+    "askAi.exampleCrop": "ಈ ಋತುವಿನಲ್ಲಿ ನನ್ನ ಮಣ್ಣಿಗೆ ಯಾವ ಬೆಳೆ ಸೂಕ್ತ?",
+    "askAi.examplePests": "ನನ್ನ ಬೆಳೆಯಲ್ಲಿನ ಕೀಟಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಹೇಗೆ ನಿಯಂತ್ರಿಸಲಿ?",
+    "askAi.exampleWater": "ಈ ವಾರದ ಹವಾಮಾನಕ್ಕೆ ತಕ್ಕಂತೆ ನೀರಾವರಿಯನ್ನು ಹೇಗೆ ಬದಲಿಸಲಿ?",
     
     // Why Choose
     "why.title": "AgriPath AI ಅನ್ನು ಏಕೆ ಆಯ್ಕೆ ಮಾಡಬೇಕು?",
@@ -687,6 +723,18 @@ const translations: Record<Language, Record<string, string>> = {
     "common.detectLocation": "स्थान शोधा",
     "common.analyzing": "विश्लेषण करत आहे...",
     "common.getRecommendations": "शिफारसी मिळवा",
+
+    // Ask AI
+    "askAi.title": "AI ला विचारा",
+    "askAi.subtitle": "पीक, माती, कीड, सिंचन, हवामान किंवा उत्पादन विक्रीबद्दल विचारा.",
+    "askAi.placeholder": "तुमचे पीक, ठिकाण आणि हवी असलेली मदत सांगा...",
+    "askAi.contextTitle": "ऐच्छिक माहिती",
+    "askAi.cropPlaceholder": "सध्याचे पीक (ऐच्छिक)",
+    "askAi.seasonPlaceholder": "सध्याचा हंगाम (ऐच्छिक)",
+    "askAi.examplesTitle": "या शेतीविषयक प्रश्नांपैकी एक विचारा",
+    "askAi.exampleCrop": "या हंगामात माझ्या मातीसाठी कोणते पीक योग्य आहे?",
+    "askAi.examplePests": "माझ्या पिकावरील कीड सुरक्षितपणे कशी नियंत्रित करू?",
+    "askAi.exampleWater": "या आठवड्याच्या हवामानानुसार सिंचन कसे बदलू?",
     
     // Why Choose
     "why.title": "AgriPath AI का निवडावे?",

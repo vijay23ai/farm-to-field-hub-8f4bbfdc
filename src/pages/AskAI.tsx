@@ -24,6 +24,11 @@ const AskAI = () => {
   const { weather, fetchWeather } = useWeather();
   const { t, language } = useLanguage();
   const voice = useVoice({ language });
+  const suggestedQuestions = [
+    t("askAi.exampleCrop"),
+    t("askAi.examplePests"),
+    t("askAi.exampleWater"),
+  ];
   const [isLoading, setIsLoading] = useState(false);
   const [response, setResponse] = useState("");
   const [question, setQuestion] = useState("");
@@ -346,6 +351,24 @@ const AskAI = () => {
                         rows={4}
                         className="resize-none"
                       />
+                    </div>
+
+                    <div className="space-y-2" aria-label={t("askAi.examplesTitle")}>
+                      <p className="text-xs font-medium text-muted-foreground">{t("askAi.examplesTitle")}</p>
+                      <div className="flex flex-wrap gap-2">
+                        {suggestedQuestions.map((suggestion) => (
+                          <Button
+                            key={suggestion}
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            className="h-auto min-h-8 whitespace-normal text-left"
+                            onClick={() => setQuestion(suggestion)}
+                          >
+                            {suggestion}
+                          </Button>
+                        ))}
+                      </div>
                     </div>
 
                     <div className="flex gap-2">
