@@ -1,4 +1,5 @@
 # Task roadmap
+- [x] Translate Crop Advisor climate labels and simplify their wording in all supported languages.
 - [ ] Prioritize the first RAG references for Andhra Pradesh and Telangana crops and local guidance.
 - [ ] Restrict the farming AI to agricultural guidance and safely handle unrelated or manipulative questions.
 - [ ] Diagnose and repair the Community page's existing forum workflow without changing the app-wide design.

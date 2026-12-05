@@ -50,12 +50,12 @@ const CropAdvisor = () => {
   ];
 
   const climateTypes = [
-    { value: "Tropical", label: "Tropical" },
-    { value: "Subtropical", label: "Subtropical" },
-    { value: "Temperate", label: "Temperate" },
-    { value: "Arid/Semi-Arid", label: "Arid/Semi-Arid" },
-    { value: "Humid", label: "Humid" },
-    { value: "Monsoon", label: "Monsoon" },
+    { value: "Tropical", label: t("cropAdvisor.climateTypes.tropical") },
+    { value: "Subtropical", label: t("cropAdvisor.climateTypes.subtropical") },
+    { value: "Temperate", label: t("cropAdvisor.climateTypes.temperate") },
+    { value: "Arid/Semi-Arid", label: t("cropAdvisor.climateTypes.arid") },
+    { value: "Humid", label: t("cropAdvisor.climateTypes.humid") },
+    { value: "Monsoon", label: t("cropAdvisor.climateTypes.monsoon") },
   ];
 
   const waterOptions = [
@@ -284,10 +284,10 @@ const CropAdvisor = () => {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="climate">Climate *</Label>
+                     <Label htmlFor="climate">{t("cropAdvisor.climate")} *</Label>
                     <Select value={formData.climate} onValueChange={(v) => setFormData({ ...formData, climate: v })}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Select climate" />
+                         <SelectValue placeholder={t("cropAdvisor.climatePlaceholder")} />
                       </SelectTrigger>
                       <SelectContent>
                         {climateTypes.map((climate) => (
